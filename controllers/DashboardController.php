@@ -24,7 +24,6 @@ class DashboardController extends Controller {
 
         $walletModel = new Wallet();
         $trxModel    = new Transaction();
-        $targetModel = new Target();
 
         // DATA DASHBOARD
         $data = [
@@ -32,7 +31,6 @@ class DashboardController extends Controller {
             'totalBalance' => (int) $walletModel->totalBalance($uid),
             'income'       => (int) $trxModel->totalByType($uid, 'income'),
             'expense'      => (int) $trxModel->totalByType($uid, 'expense'),
-            'target'       => $targetModel->getActive($uid)
         ];
 
         // RENDER VIEW
